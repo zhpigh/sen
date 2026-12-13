@@ -1,0 +1,22 @@
+[package]
+name = "ori-core"
+version = "0.1.0"
+description = "ori world model: dimension-agnostic samples, unified timeline, adapters, taint isolation and audit digests."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+ori-ir = { workspace = true }
+ori-i18n = { workspace = true }
+sha2 = { version = "0.10", default-features = false }
+hmac = { version = "0.12", default-features = false }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

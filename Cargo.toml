@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/ori-ir", "crates/ori-i18n", "crates/ori-core", "crates/ori-script"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["ori contributors"]
+repository = "https://github.com/zhpigh/ori"
+homepage = "https://github.com/zhpigh/ori"
+
+[workspace.dependencies]
+ori-ir = { path = "crates/ori-ir", version = "0.1.0" }
+ori-i18n = { path = "crates/ori-i18n", version = "0.1.0" }
+ori-core = { path = "crates/ori-core", version = "0.1.0" }
+ori-script = { path = "crates/ori-script", version = "0.1.0" }
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1", default-features = false, features = ["std"] }
+rhai = { version = "1", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+# The sandbox and IR types are `pub` API of library crates; documented at the
+# crate root of each crate.
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

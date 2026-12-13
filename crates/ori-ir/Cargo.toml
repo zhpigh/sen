@@ -1,0 +1,25 @@
+[package]
+name = "ori-ir"
+version = "0.1.0"
+description = "ori dimension-agnostic perception IR types: zero heavy dependencies, stable versioned protocol surface."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+# ADR 0021: `ori-ir` is the shared protocol crate of the five-plane set.
+# It MUST NOT depend on any other `ori` crate, and MUST NOT pull in any
+# non-optional external dependency. `serde` is optional so that cross-language
+# schema export can be built on top of it without dragging serde into the
+# zero-dependency default build.
+[dependencies]
+serde = { workspace = true, optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[lints]
+workspace = true
