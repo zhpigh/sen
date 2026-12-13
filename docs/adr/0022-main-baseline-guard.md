@@ -33,6 +33,32 @@ CI 里专门有一个**只读步骤**：
   比「只靠 review 纪律」**难绕过得多**（规则在代码里，不在脑子里）；
 - 守卫脚本本身是**只读**地取自 main，不读 PR 里的副本。
 
+**实现（GitHub Actions 原生可跑通，3 行命令）**：
+
+```yaml
+- uses: actions/checkout@v4
+- name: Run origin/main baseline guards against PR tree
+  if: github.event_name == 'pull_request'
+  run: |
+    git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+    BASE_DIR="$(mktemp -d)"
+    git archive "origin/${{ github.base_ref }}" scripts deny.toml | tar -x -C "$BASE_DIR"
+    python3 "$BASE_DIR/scripts/check-licenses.py" --deny "$BASE_DIR/deny.toml"
+    bash "$BASE_DIR/scripts/check-architecture.sh"
+```
+
+要点只有两个：
+
+1. `git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"`
+   —— 只拉基线分支的**单个浅提交**（毫秒级），**不需要全量历史、不需要 GitHub API**；
+2. `git archive` 把基线守卫文件解到**临时只读目录**去扫描**当前 PR 工作树**，
+   既不污染工作区，也完全防止 PR 同提交偷偷改弱守卫。
+
+本地 `pre-push` 可选跑同样逻辑，但**必须以 GitHub Actions `pull_request` 为硬阻断**。
+
+> 边界：这是标准 GitHub Actions `git` 可直接跑通的写法（**非** `flx` 已实测——
+> flx 的 `.github/workflows/ci.yml` 尚未加这一步）。
+
 ### 第二道：守卫目录变更强制亮红（Harm-Stop 触发）
 
 凡是 `git diff --name-only origin/main...HEAD` 触碰了：
