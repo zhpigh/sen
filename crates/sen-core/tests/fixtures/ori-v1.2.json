@@ -1,0 +1,141 @@
+[
+  {
+    "actor": {
+      "actor": {
+        "Sensor": "keyboard"
+      },
+      "ttl": null
+    },
+    "axes": {
+      "dims": [],
+      "metric": null
+    },
+    "evidence": {
+      "excerpt": "",
+      "projected": false,
+      "projected_from": null,
+      "redacted": false,
+      "source_locator": "fixture:keyboard",
+      "timestamp_ns": 200
+    },
+    "modality": "Text",
+    "payload": {
+      "Struct": {
+        "key": {
+          "Str": "fixture-key"
+        }
+      }
+    },
+    "subject": "keyboard",
+    "time": {
+      "ingest_mono_ns": 101,
+      "ingest_wall_ns": 201,
+      "source_coord": {
+        "Offset": {
+          "offset": 7,
+          "partition": "session-42"
+        }
+      }
+    },
+    "trust": "UntrustedExternal"
+  },
+  {
+    "actor": {
+      "actor": {
+        "Sensor": "audio"
+      },
+      "ttl": null
+    },
+    "axes": {
+      "dims": [],
+      "metric": null
+    },
+    "evidence": {
+      "excerpt": "",
+      "projected": false,
+      "projected_from": null,
+      "redacted": false,
+      "source_locator": "fixture:audio",
+      "timestamp_ns": 200
+    },
+    "modality": "Auditory",
+    "payload": {
+      "Series": [
+        [
+          10,
+          0.5
+        ],
+        [
+          20,
+          0.25
+        ]
+      ]
+    },
+    "subject": "audio",
+    "time": {
+      "ingest_mono_ns": 101,
+      "ingest_wall_ns": 201,
+      "source_coord": {
+        "Segment": {
+          "end_ns": 20,
+          "start_ns": 10
+        }
+      }
+    },
+    "trust": "UntrustedExternal"
+  },
+  {
+    "actor": {
+      "actor": {
+        "Sensor": "screen"
+      },
+      "ttl": null
+    },
+    "axes": {
+      "dims": [
+        {
+          "max": null,
+          "min": null,
+          "name": "x",
+          "unit": "Pixel"
+        },
+        {
+          "max": null,
+          "min": null,
+          "name": "y",
+          "unit": "Pixel"
+        }
+      ],
+      "metric": null
+    },
+    "evidence": {
+      "excerpt": "",
+      "projected": false,
+      "projected_from": null,
+      "redacted": false,
+      "source_locator": "fixture:screen",
+      "timestamp_ns": 200
+    },
+    "modality": "Visual",
+    "payload": {
+      "Frame": {
+        "frame_index": 5,
+        "pts_ns": 33,
+        "stream_id": "screen"
+      }
+    },
+    "subject": "screen",
+    "time": {
+      "ingest_mono_ns": 101,
+      "ingest_wall_ns": 201,
+      "source_coord": {
+        "Metric": {
+          "host": "fixture",
+          "metric": "frame",
+          "metric_ts_ns": 33
+        }
+      }
+    },
+    "trust": "UntrustedExternal"
+  }
+]

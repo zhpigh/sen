@@ -1,0 +1,19 @@
+[package]
+name = "sen-script"
+version = "0.1.0"
+description = "sen sandboxed script engine: one ActionRegistry, one dispatch entry point, one approval per batch."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+sen-core = { workspace = true }
+sen-i18n = { workspace = true }
+sen-ir = { workspace = true }
+rhai = { workspace = true }
+
+[lints]
+workspace = true

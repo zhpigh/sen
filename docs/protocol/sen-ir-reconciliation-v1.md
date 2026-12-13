@@ -1,3 +1,7 @@
+# 历史对账表（非当前规范）
+
+以下保留 `8564ab4:docs/protocol/ori-ir-reconciliation-v1.md` 原文和旧角色。当前实现依据 [v1.2](sen-ir-protocol-v1.md)：输入方为 `ori-ir`，反馈投影方为 `sen-ir`。
+
 # `ori-ir` v1.1 → 实现对账表（sen 镜像基线）
 
 > **用途**：`sen` 已按 `docs/protocol/ori-ir-protocol-v1.md` v1.1 镜像 `sen-ir`。
